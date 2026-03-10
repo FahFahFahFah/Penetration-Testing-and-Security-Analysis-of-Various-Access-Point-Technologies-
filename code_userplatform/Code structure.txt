@@ -1,0 +1,107 @@
+project_root/
+├── app/
+│   ├── __init__.py                 # Initialize the Flask app
+│   ├── routes.py                   # Define application routes (upload, login, report generation)
+│   ├── forms.py                    # Manage forms (login form, sign-up form, upload form)
+│   ├── models.py                   # Define database models (user accounts, uploaded files)
+│   └── static/
+│       ├── css/
+│       │   └── styles.css          # Stylesheets for the web pages
+│       └── js/
+│           └── scripts.js          # Optional JavaScript files
+│
+├── templates/
+│   ├── layout.html                 # Base HTML layout (common structure for all pages)
+│   ├── login.html                  # Login page
+│   ├── upload.html                 # Upload page for PCAP files
+│   ├── dashboard.html              # Main dashboard with data analytics
+│   ├── report.html                 # Page to display the generated report
+│
+├── uploads/                        # Directory for storing uploaded PCAP files
+│
+├── processed_pcap/                 # Directory for storing cleaned/converted PCAP files (CSV/Hashcat format)
+│
+├── reports/                        # Directory for storing automatically generated reports
+│
+├── ml_models/                      # Directory for storing trained machine learning models (K-means, DBScan)
+│
+├── hashcat/                        # Hashcat-related scripts and configurations for WPA handshake cracking
+│
+├── pcap_processing/                # Scripts to clean and process PCAP files
+│   ├── pcap_to_csv.py              # Convert PCAP to CSV format for ML analysis
+│   └── pcap_to_hashcat.py          # Prepare PCAP for Hashcat WPA cracking
+│
+├── machine_learning/               # ML scripts for analyzing the PCAP data
+│   ├── kmeans_clustering.py        # K-means clustering algorithm
+│   └── dbscan_clustering.py        # DBScan clustering algorithm
+│
+├── tests/                          # Unit tests for the application
+│
+├── config.py                       # Flask configuration file (e.g., database URIs, security settings)
+├── requirements.txt                # Required Python packages (Flask, scikit-learn, Hashcat, etc.)
+├── run.py                          # Main application entry point
+├── README.md                       # Project documentation
+
+
+#############ver2#############################
+
+
+project_root/
+├── app/
+│   ├── __init__.py                   # Initialize the Flask app
+│   ├── routes.py                     # Define application routes (upload, login, report generation)
+│   ├── forms.py                      # Manage forms (login, sign-up, upload forms)
+│   ├── models.py                     # Define database models (user accounts, uploaded files)
+│   ├── services/                     # Business logic and services layer
+│   │   ├── pcap_service.py           # Functions for PCAP processing
+│   │   ├── hashcat_service.py        # Hashcat-related processing
+│   │   └── ml_service.py             # Functions for machine learning tasks
+│   └── static/
+│       ├── css/
+│       │   └── styles.css            # Stylesheets for the web pages
+│       └── js/
+│           └── scripts.js            # Optional JavaScript files
+│
+├── templates/
+│   ├── layout.html                   # Base HTML layout (common structure for all pages)
+│   ├── login.html                    # Login page
+│   ├── upload.html                   # Upload page for PCAP files
+│   ├── dashboard.html                # Main dashboard with data analytics
+│   ├── report.html                   # Page to display the generated report
+│
+├── uploads/                          # Directory for storing uploaded PCAP files
+│
+├── processed_pcap/                   # Directory for storing cleaned/converted PCAP files (CSV/Hashcat format)
+│
+├── reports/                          # Directory for storing automatically generated reports
+│
+├── ml_models/                        # Directory for storing trained machine learning models (K-means, DBScan)
+│
+├── hashcat/                          # Hashcat-related scripts and configurations for WPA handshake cracking
+│
+├── pcap_processing/                  # Scripts to clean and process PCAP files
+│   ├── pcap_to_csv.py                # Convert PCAP to CSV format for ML analysis
+│   └── pcap_to_hashcat.py            # Prepare PCAP for Hashcat WPA cracking
+│
+├── machine_learning/                 # ML scripts for analyzing the PCAP data
+│   ├── kmeans_clustering.py          # K-means clustering algorithm
+│   └── dbscan_clustering.py          # DBScan clustering algorithm
+│
+├── tests/                            # Unit and integration tests for the application
+│   ├── test_routes.py                # Tests for Flask routes
+│   ├── test_pcap_processing.py       # Tests for PCAP processing scripts
+│   └── test_ml.py                    # Tests for machine learning scripts
+│
+├── docs/                             # Project documentation
+│   ├── architecture.md               # Overview of project architecture
+│   ├── installation.md               # Instructions on setting up the project
+│   └── user_guide.md                 # End-user documentation
+│
+├── config.py                         # Flask configuration file (e.g., database URIs, security settings)
+├── requirements.txt                  # Required Python packages (Flask, scikit-learn, Hashcat, etc.)
+├── run.py                            # Main application entry point
+├── README.md                         # Project documentation summary
+├── instance/                         # Instance folder for configuration (e.g., SQLite DB or private settings)
+│   └── app.cfg                       # Instance-specific configuration (e.g., secrets, API keys)
+└── .env                              # Environment variables file
+

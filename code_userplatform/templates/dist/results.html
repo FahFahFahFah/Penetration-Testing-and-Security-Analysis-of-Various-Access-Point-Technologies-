@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Processing Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Processing Results</h1>
+
+    <h2>Cracked Keys</h2>
+    {% if cracked_blobs %}
+        <table>
+            <tr>
+                <th>Filename</th>
+                <th>Download</th>
+            </tr>
+            {% for blob in cracked_blobs %}
+            <tr>
+                <td>{{ blob.name }}</td>
+                <td><a href="{{ url_for('download_file', container='cracked', filename=blob.name) }}">Download</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No cracked keys available.</p>
+    {% endif %}
+
+    <h2>Metadata</h2>
+    {% if metadata_blobs %}
+        <table>
+            <tr>
+                <th>Filename</th>
+                <th>Download</th>
+            </tr>
+            {% for blob in metadata_blobs %}
+            <tr>
+                <td>{{ blob.name }}</td>
+                <td><a href="{{ url_for('download_file', container='metadata', filename=blob.name) }}">Download</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No metadata available.</p>
+    {% endif %}
+
+    <a href="/">Back to Upload</a>
+</body>
+</html>

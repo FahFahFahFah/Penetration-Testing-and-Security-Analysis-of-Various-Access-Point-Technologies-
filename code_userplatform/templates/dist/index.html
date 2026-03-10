@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload PCAP File</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Upload PCAP File</h1>
+    <form id="uploadForm" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".pcap" required>
+        <button type="submit">Upload</button>
+    </form>
+    <div id="response"></div>
+
+    <h3>Uploaded Files:</h3>
+    <table id="filesTable" border="1">
+        <thead>
+            <tr>
+                <th>Filename</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="filesList"></tbody>
+    </table>
+
+    <script>
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fileInput = document.querySelector('input[type="file"]');
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            const response = await fetch('/upload', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+            document.getElementById('response').innerText = result.message;
+
+            // If upload is successful, refresh the file list
+            if (response.ok) {
+                await refreshFileList();
+            }
+        });
+
+        async function refreshFileList() {
+            const response = await fetch('/uploaded-files');
+            const files = await response.json();
+            const filesList = document.getElementById('filesList');
+            filesList.innerHTML = ''; // Clear the current list
+
+            // Populate the table with the filenames and convert button
+            files.forEach(filename => {
+                const row = document.createElement('tr');
+                const fileCell = document.createElement('td');
+                const actionCell = document.createElement('td');
+                const convertButton = document.createElement('button');
+
+                fileCell.innerText = filename;
+                convertButton.innerText = 'Convert';
+                convertButton.onclick = async () => {
+                    const response = await fetch(`/convert/${filename}`, {
+                        method: 'POST'
+                    });
+
+                    const result = await response.json();
+                    if (response.ok) {
+                        convertButton.innerText = '✔'; // Change to check mark on success
+                        convertButton.style.color = 'green';
+                    } else {
+                        convertButton.innerText = '❌'; // Change to cross mark on failure
+                        convertButton.style.color = 'red';
+                    }
+                    alert(result.message);
+                };
+
+                actionCell.appendChild(convertButton);
+                row.appendChild(fileCell);
+                row.appendChild(actionCell);
+                filesList.appendChild(row);
+            });
+        }
+
+        // Fetch the initial list of uploaded files on page load
+        window.onload = refreshFileList;
+    </script>
+</body>
+</html>

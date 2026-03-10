@@ -1,0 +1,6 @@
+Flask
+tabulate
+scapy
+pandas
+hcxtools
+Linux
